@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block titulek %}Typy filamentů{% endblock %}
+
+{% block obsah %}
+<h1>Typy filamentů</h1>
+
+<table>
+    <tr>
+        <th>Název</th>
+        <th>Teplota trysky</th>
+        <th>Teplota podložky</th>
+    </tr>
+    {% for typ in typy %}
+    <tr>
+        <td>{{ typ['nazev'] }}</td>
+        <td>{{ typ['teplota_tryska'] }} °C</td>
+        <td>{{ typ['teplota_podlozka'] }} °C</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p>Celkem typů: {{ typy | length }}</p>
+{% endblock %}

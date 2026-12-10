@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block titulek %}Sklad filamentů{% endblock %}
+
+{% block obsah %}
+<h1>Sklad filamentů</h1>
+
+<table>
+    <tr>
+        <th>Typ</th>
+        <th>Značka</th>
+        <th>Barva</th>
+        <th>Počet</th>
+        <th>Stav</th>
+    </tr>
+    {% for filament in sklad %}
+    <tr>
+        <td>{{ filament['typ'] }}</td>
+        <td>{{ filament['znacka'] }}</td>
+        <td>{{ filament['barva'] }}</td>
+        <td>{{ filament['pocet'] }}</td>
+        <td>{% if filament['tiskne_se'] %}Na tiskárně{% else %}Ve skladu{% endif %}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p>Celkem položek: {{ sklad | length }}</p>
+{% endblock %}
