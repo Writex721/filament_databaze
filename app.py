@@ -12,6 +12,7 @@ from flask import Flask, redirect, render_template, request, url_for
 app = Flask(__name__)
 DATABAZE = Path(__file__).parent / "databaze.db"
 
+import init_db
 
 def get_db():
     """Otevře spojení s databází."""
