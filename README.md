@@ -7,5 +7,10 @@ Funkce (zatím):
 
 Další funkce (do budoucna)
 - další tabulka s 3d tiskárnami - propojení 
-- každý účet má svoji vlastní databázi 
 - možnost editovat přidávat odebírat filamenty, tiskárny a typy 
+- rozdělit dostupnost na konkrétní počty (sklad/tiskárna)
+
+Spuštění: 
+- naisntalovat flask: pip install Flask
+- po úpravě schema.sql nebo data.sql: init_db.py 
+- pro spuštění: app.py
