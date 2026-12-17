@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block titulek %}Přidat filament{% endblock %}
+
+{% block obsah %}
+<h1>Přidat filament</h1>
+
+{% if chyba %}
+<p class="chyba">{{ chyba }}</p>
+{% endif %}
+
+<form method="post" action="{{ url_for('add') }}">
+    <p>
+        <label for="typ">Typ</label><br>
+        <select id="typ" name="typ" required>
+            <option value="">-- vyber typ --</option>
+            {% for typ in typy %}
+            <option value="{{ typ['nazev'] }}" {% if request.form.get('typ') == typ['nazev'] %}selected{% endif %}>
+                {{ typ['nazev'] }}
+            </option>
+            {% endfor %}
+        </select>
+    </p>
+
+    <p>
+        <label for="znacka">Značka</label><br>
+        <input id="znacka" name="znacka" type="text" value="{{ request.form.get('znacka', '') }}" required>
+    </p>
+
+    <p>
+        <label for="barva">Barva</label><br>
+        <input id="barva" name="barva" type="text" value="{{ request.form.get('barva', '') }}" required>
+    </p>
+
+    <p>
+        <label for="pocet">Počet</label><br>
+        <input id="pocet" name="pocet" type="number" min="0" step="1" value="{{ request.form.get('pocet', '1') }}" required>
+    </p>
+
+    <p>
+        <label>
+            <input name="tiskne_se" type="checkbox" value="1" {% if request.form.get('tiskne_se') == '1' %}checked{% endif %}>
+            Filament je právě na tiskárně
+        </label>
+    </p>
+
+    <button type="submit">Přidat do skladu</button>
+</form>
+{% endblock %}
