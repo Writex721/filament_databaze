@@ -37,12 +37,6 @@
         <input id="pocet" name="pocet" type="number" min="0" step="1" value="{{ request.form.get('pocet', '1') }}" required>
     </p>
 
-    <p>
-        <label>
-            <input name="tiskne_se" type="checkbox" value="1" {% if request.form.get('tiskne_se') == '1' %}checked{% endif %}>
-            Filament je právě na tiskárně
-        </label>
-    </p>
 
     <button type="submit">Přidat do skladu</button>
 </form>

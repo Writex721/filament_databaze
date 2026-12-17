@@ -47,41 +47,47 @@ def typy():
 def add():
     db = get_db()
     typy = db.execute("SELECT nazev FROM typy ORDER BY nazev").fetchall()
-    chyba = None
+    chyba =""
+    check=True
 
     if request.method == "POST":
-        typ = request.form.get("typ", "").strip()
-        znacka = request.form.get("znacka", "").strip()
-        barva = request.form.get("barva", "").strip()
-        pocet_text = request.form.get("pocet", "").strip()
-        tiskne_se = 1 if request.form.get("tiskne_se") == "1" else 0
+        typ = request.form.get("typ", "")
+        znacka = request.form.get("znacka", "")
+        barva = request.form.get("barva", "")
+        pocet_text = request.form.get("pocet", "")
+
 
         if not typ:
             chyba = "Vyber typ filamentu."
+            check=False 
         elif not znacka:
-            chyba = "Zadej značku."
+            chyba = "Zadej značku filamentu"
+            check=False
         elif not barva:
-            chyba = "Zadej barvu."
+            chyba = "Zadej barvu filamentu"
+            check = False
         else:
             try:
-                pocet = int(pocet_text)
-                if pocet < 0:
-                    chyba = "Počet musí být nezáporné celé číslo."
+                pocet=int(pocet_text)
+                if pocet <1:
+                    chyba="Počet nesmí být menší než jedna"
+                    check=False
             except ValueError:
-                chyba = "Počet musí být celé číslo."
+                chyba = "Počet musí mít hodnotu int"
+                check = False
 
-        if chyba is None:
-            db.execute(
-                "INSERT INTO sklad (typ, znacka, barva, pocet, tiskne_se) "
-                "VALUES (?, ?, ?, ?, ?)",
-                (typ, znacka, barva, pocet, tiskne_se),
-            )
+        if check==True:
+            db.execute("INSERT INTO sklad (typ, znacka, barva, pocet, tiskne_se) VALUES (?, ?, ?, ?, ?)",
+            (typ, znacka, barva, pocet, 0))
             db.commit()
             db.close()
             return redirect(url_for("index"))
 
     db.close()
     return render_template("add.html", typy=typy, chyba=chyba)
+
+
+
 if __name__ == "__main__":
     app.run(debug=True)
 
